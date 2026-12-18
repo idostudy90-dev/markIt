@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.5.1
+
+- **Asks before touching your project.** Markit no longer writes agent config
+  on its own; the first time you open it in a project it asks, once.
+- Runs only in trusted workspaces.
+- Third-party licence notices included.
+
 ## 1.5.0
 
 - **One-click start.** A pen button in the editor's top-right toolbar opens

@@ -121,11 +121,14 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
     vscode.commands.registerCommand('markit.clearMarks', clearMarks),
     vscode.commands.registerCommand('markit.copySnippet', copySnippet),
     vscode.commands.registerCommand('markit.showLog', () => output.show()),
-    vscode.commands.registerCommand('markit.registerAgents', () => register(true)),
+    vscode.commands.registerCommand('markit.registerAgents', () => register('manual')),
   );
 
   await startServer(context);
-  await register(false);
+  extensionContext = context;
+  // Only refreshes a connection the user already agreed to; never writes
+  // into a project unasked.
+  await register('startup');
   watchSite(context);
 }
 
@@ -235,6 +238,10 @@ function openPreview(context: vscode.ExtensionContext, forced?: string): void {
 
   const url = forced ?? setting<string>('devServerUrl', 'http://localhost:3000');
 
+  // First time Markit is opened in this project: ask whether to connect the
+  // agents. Not awaited — the preview should not wait on a toast.
+  void register('firstUse');
+
   MarkitPanel.show(context, url, snippet(), {
     log: (message) => log(message),
     onDeleteMark: (id) => {
@@ -326,23 +333,59 @@ function syncMarks(): void {
 
 // ---------------------------------------------------------------- registration
 
-/**
- * Writes the agent config files. Runs on activation, and can be re-run from
- * the command palette after changing the port.
- */
-async function register(manual: boolean): Promise<void> {
-  if (!setting<boolean>('registerAgents', true)) {
-    log('agent registration disabled by settings');
-    return;
-  }
+let extensionContext: vscode.ExtensionContext | undefined;
 
+/** Per-project answer to "connect your agents?", kept in workspace state. */
+type Consent = 'granted' | 'declined' | undefined;
+const CONSENT_KEY = 'markit.agentConsent';
+
+/**
+ * Writes the agent config files — but only with the user's say-so.
+ *
+ * Markit edits files in the user's project (.mcp.json, .agents/mcp_config.json,
+ * CLAUDE.md, AGENTS.md). Doing that silently on every folder opened is the kind
+ * of thing that rightly loses an extension its users' trust, so:
+ *
+ *   startup  — refresh only where the user already said yes (keeps the port
+ *              current); otherwise do nothing.
+ *   firstUse — the first time Markit is opened in a project, ask once.
+ *   manual   — the command: the user asked, so just do it.
+ */
+async function register(trigger: 'startup' | 'firstUse' | 'manual'): Promise<void> {
   const root = vscode.workspace.workspaceFolders?.[0]?.uri.fsPath;
   if (!root) {
     log('no workspace folder open — nothing to register');
-    if (manual) void vscode.window.showWarningMessage('Markit: open a project folder first.');
+    if (trigger === 'manual') void vscode.window.showWarningMessage('Markit: open a project folder first.');
     return;
   }
 
+  const state = extensionContext?.workspaceState;
+  const consent = state?.get<Consent>(CONSENT_KEY);
+
+  if (trigger !== 'manual') {
+    if (!setting<boolean>('registerAgents', true)) return;
+    if (consent === 'declined') return;
+    if (consent !== 'granted') {
+      if (trigger === 'startup') return;
+      const choice = await vscode.window.showInformationMessage(
+        // A toast shows only its message (a `detail` needs a modal), so the
+        // full disclosure goes here.
+        'Markit: connect your AI agents in this project? This adds a "markit" entry to '
+          + '.mcp.json and .agents/mcp_config.json, and a short marked block to CLAUDE.md '
+          + 'and AGENTS.md. Nothing else is changed.',
+        'Connect',
+        'Not for this project',
+      );
+      if (choice === 'Not for this project') {
+        await state?.update(CONSENT_KEY, 'declined');
+        log('agent registration declined for this project');
+        return;
+      }
+      if (choice !== 'Connect') return; // dismissed — ask again next time
+    }
+  }
+
+  await state?.update(CONSENT_KEY, 'granted');
   const { written, errors } = await registerWithAgents(root, setting<number>('port', 7332));
 
   for (const entry of written) log(`registered with ${entry}`);
@@ -352,9 +395,9 @@ async function register(manual: boolean): Promise<void> {
     void vscode.window.showWarningMessage(
       `Markit could not register with ${errors.length} agent(s). See the Markit log.`,
     );
-  } else if (manual) {
+  } else if (trigger !== 'startup') {
     void vscode.window.showInformationMessage(
-      'Markit: registered. Restart your agent so it picks up the tool.',
+      'Markit: connected. Restart your agent so it picks up the tool.',
     );
   }
 }

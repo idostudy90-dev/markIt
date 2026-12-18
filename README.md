@@ -51,10 +51,15 @@ Tip: start a message with `@markit` to make your agent check your marks.
 
 ## What Markit writes to your project
 
-With `markit.registerAgents` on, Markit adds a `markit` entry to `.mcp.json`
-and `.agents/mcp_config.json`, and a short marked block to `CLAUDE.md` and
-`AGENTS.md` telling the agent to check your marks. Nothing outside those
-entries is changed. Turn the setting off to manage this yourself.
+The first time you open Markit in a project, it **asks** whether to connect
+your AI agents. Only if you say yes does it add a `markit` entry to
+`.mcp.json` and `.agents/mcp_config.json`, and a short marked block to
+`CLAUDE.md` and `AGENTS.md` telling the agent to check your marks. Nothing
+outside those entries is changed. Choose *Not for this project* and it never
+asks there again; run **Markit: Re-register With AI Agents** to connect later.
+
+Markit only runs in folders you've marked as trusted (VS Code's Workspace
+Trust), because it serves your project's files and writes config into it.
 
 ## Privacy
 

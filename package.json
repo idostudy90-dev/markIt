@@ -2,8 +2,8 @@
   "name": "markit",
   "displayName": "Markit",
   "description": "Draw on your live page. Your AI coding agent sees exactly where you pointed.",
-  "version": "1.5.0",
-  "publisher": "markit",
+  "version": "1.5.1",
+  "publisher": "aniket-design",
   "license": "MIT",
   "icon": "media/icon.png",
   "galleryBanner": {
@@ -20,6 +20,13 @@
   "homepage": "https://github.com/idostudy90-dev/markIt#readme",
   "engines": {
     "vscode": "^1.85.0"
+  },
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false,
+      "description": "Markit serves files from your project folder and writes agent config into it, so it only runs in folders you trust."
+    },
+    "virtualWorkspaces": false
   },
   "categories": [
     "Visualization",
@@ -105,7 +112,7 @@
         "markit.registerAgents": {
           "type": "boolean",
           "default": true,
-          "description": "Automatically register Markit with Antigravity and Claude Code when a project opens."
+          "description": "Offer to connect Markit to Claude Code and Antigravity when you first open Markit in a project. Markit always asks before writing .mcp.json, .agents/mcp_config.json, CLAUDE.md or AGENTS.md."
         }
       }
     },
