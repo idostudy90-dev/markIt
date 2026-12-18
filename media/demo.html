@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Markit demo</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font: 15px/1.5 system-ui, -apple-system, sans-serif;
+    color: #18181b;
+    background: #fafafa;
+  }
+
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 32px;
+    border-bottom: 1px solid #e4e4e7;
+    background: #fff;
+  }
+  header h1 { margin: 0; font-size: 17px; }
+  nav { display: flex; gap: 20px; font-size: 14px; color: #52525b; }
+
+  main { padding: 32px; }
+  main > h2 { margin: 0 0 20px; font-size: 20px; }
+
+  /* A flex row and a grid, so there is something real for the layout
+     extraction in slice 4 to find and report. */
+  .hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    max-width: 1000px;
+    padding: 40px;
+    margin-bottom: 40px;
+    background: #fff;
+    border: 1px solid #e4e4e7;
+    border-radius: 12px;
+  }
+  .hero-content h2 { margin: 0 0 8px; font-size: 24px; }
+  .hero-content p { margin: 0; color: #71717a; }
+  .hero-image { width: 200px; height: 120px; border-radius: 8px; background: #e4e4e7; }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    max-width: 1000px;
+  }
+  .project-card {
+    padding: 20px;
+    background: #fff;
+    border: 1px solid #e4e4e7;
+    border-radius: 10px;
+  }
+  .project-card h3 { margin: 0 0 6px; font-size: 15px; }
+  .project-card p { margin: 0; font-size: 13px; color: #71717a; }
+
+  footer {
+    padding: 32px;
+    font-size: 13px;
+    color: #a1a1aa;
+  }
+  /* Tall enough to scroll, which is what proves marks stay attached
+     to the content rather than the panel. */
+  .spacer { height: 700px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Demo Site</h1>
+  <nav><span>Home</span><span>Projects</span><span>About</span></nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-content">
+      <h2>A page to draw on</h2>
+      <p>Markit serves this when your own dev server is not running.</p>
+    </div>
+    <div class="hero-image"></div>
+  </section>
+
+  <h2>Projects</h2>
+  <div class="projects-grid">
+    <article class="project-card"><h3>Alpha</h3><p>First project card.</p></article>
+    <article class="project-card"><h3>Beta</h3><p>Second project card.</p></article>
+    <article class="project-card"><h3>Gamma</h3><p>Third project card.</p></article>
+  </div>
+
+  <div class="spacer"></div>
+  <footer>Scroll back up — this space exists to test scrolling.</footer>
+</main>
+
+<script src="/markit.js"></script>
+</body>
+</html>

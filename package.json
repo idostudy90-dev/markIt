@@ -1,0 +1,159 @@
+{
+  "name": "markit",
+  "displayName": "Markit",
+  "description": "Draw on your live page. Your AI coding agent sees exactly where you pointed.",
+  "version": "1.5.0",
+  "publisher": "markit",
+  "license": "MIT",
+  "icon": "media/icon.png",
+  "galleryBanner": {
+    "color": "#1e1e1e",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/idostudy90-dev/markIt.git"
+  },
+  "bugs": {
+    "url": "https://github.com/idostudy90-dev/markIt/issues"
+  },
+  "homepage": "https://github.com/idostudy90-dev/markIt#readme",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Visualization",
+    "AI",
+    "Other"
+  ],
+  "keywords": [
+    "ai",
+    "mcp",
+    "claude code",
+    "antigravity",
+    "annotate",
+    "draw",
+    "preview",
+    "frontend",
+    "design",
+    "agent"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "markit.openSite",
+        "title": "Open My Site",
+        "category": "Markit",
+        "icon": {
+          "light": "media/icons/pen-tab-light.svg",
+          "dark": "media/icons/pen-tab.svg"
+        }
+      },
+      {
+        "command": "markit.toggleDraw",
+        "title": "Toggle Mark (draw on page)",
+        "category": "Markit"
+      },
+      {
+        "command": "markit.openPreview",
+        "title": "Open Preview (dev server)",
+        "category": "Markit"
+      },
+      {
+        "command": "markit.openDemo",
+        "title": "Open Demo Page",
+        "category": "Markit"
+      },
+      {
+        "command": "markit.clearMarks",
+        "title": "Clear All Marks",
+        "category": "Markit"
+      },
+      {
+        "command": "markit.copySnippet",
+        "title": "Copy Setup Snippet",
+        "category": "Markit"
+      },
+      {
+        "command": "markit.showLog",
+        "title": "Show Log",
+        "category": "Markit"
+      },
+      {
+        "command": "markit.registerAgents",
+        "title": "Re-register With AI Agents",
+        "category": "Markit"
+      }
+    ],
+    "configuration": {
+      "title": "Markit",
+      "properties": {
+        "markit.devServerUrl": {
+          "type": "string",
+          "default": "http://localhost:3000",
+          "description": "The local URL Markit shows in its preview panel."
+        },
+        "markit.port": {
+          "type": "number",
+          "default": 7332,
+          "description": "Port Markit uses to serve its page script and talk to AI agents."
+        },
+        "markit.registerAgents": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically register Markit with Antigravity and Claude Code when a project opens."
+        }
+      }
+    },
+    "menus": {
+      "editor/title": [
+        {
+          "command": "markit.openSite",
+          "when": "resourceExtname =~ /^\\.html?$/",
+          "group": "navigation"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "markit.toggleDraw",
+          "when": "markit.panelOpen"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "markit.toggleDraw",
+        "key": "ctrl+alt+m",
+        "mac": "cmd+alt+m",
+        "when": "markit.panelOpen && activeWebviewPanelId == 'markit.preview'"
+      },
+      {
+        "command": "markit.openSite",
+        "key": "ctrl+alt+m",
+        "mac": "cmd+alt+m",
+        "when": "!markit.panelOpen || activeWebviewPanelId != 'markit.preview'"
+      }
+    ]
+  },
+  "scripts": {
+    "build": "node esbuild.mjs",
+    "watch": "node esbuild.mjs --watch",
+    "typecheck": "tsc --noEmit",
+    "vscode:prepublish": "npm run typecheck && npm run build",
+    "package": "vsce package"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.9.2",
+    "esbuild": "^0.24.0",
+    "typescript": "^5.7.0"
+  }
+}

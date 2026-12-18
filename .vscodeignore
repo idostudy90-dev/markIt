@@ -1,0 +1,26 @@
+# Everything is bundled into dist/extension.js by esbuild, so ship only that.
+node_modules/**
+spot_mark/**
+src/**
+issues/**
+.vscode/**
+**/*.map
+**/*.ts
+esbuild.mjs
+tsconfig.json
+.gitignore
+.vscodeignore
+Markit.md
+grill me.md
+prd-to-issue.md
+markit-*.vsix
+.agents/**
+.mcp.json
+CASE-STUDY.md
+notes.md
+AGENTS.md
+CLAUDE.md
+.claude/**
+media/icons/pen.svg
+media/icons/expand.svg
+media/icons/collapse.svg

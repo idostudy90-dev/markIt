@@ -1,0 +1,21 @@
+# Dependencies and build output
+node_modules/
+dist/
+out/
+*.vsix
+
+# Local, per-machine config (Markit writes these on your machine)
+.mcp.json
+.agents/
+.claude/settings.local.json
+.vscode/settings.json
+
+# Old prototype and scratch prompts
+spot_mark/
+grill me.md
+prd-to-issue.md
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.log
