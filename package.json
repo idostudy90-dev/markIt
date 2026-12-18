@@ -1,6 +1,6 @@
 {
-  "name": "markit",
-  "displayName": "Markit",
+  "name": "markit-ai",
+  "displayName": "Markit: Draw for AI Agents",
   "description": "Draw on your live page. Your AI coding agent sees exactly where you pointed.",
   "version": "1.5.1",
   "publisher": "aniket-design",

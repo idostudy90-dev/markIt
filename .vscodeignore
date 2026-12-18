@@ -13,7 +13,7 @@ tsconfig.json
 Markit.md
 grill me.md
 prd-to-issue.md
-markit-*.vsix
+*.vsix
 .agents/**
 .mcp.json
 CASE-STUDY.md
